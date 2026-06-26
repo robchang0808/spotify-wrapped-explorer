@@ -5,6 +5,7 @@ listener's Spotify export and it turns a user's Spotify streaming history into a
 **story deck** they can explore across any time window — year-to-date, the past 1/2/3
 years, a specific calendar year, all-time, or a custom range.
 
+APP DEMO LINK: https://drive.google.com/file/d/11Ntnncom-ikt20PEO3kjWrDxe9XDwFRM/view?usp=sharing 
 
 > **Stack:** Databricks (Unity Catalog · Delta · Serverless SQL · Databricks Apps) ·
 > Python · FastAPI · PySpark (ingestion) · vanilla JS/CSS (no frontend framework) ·
