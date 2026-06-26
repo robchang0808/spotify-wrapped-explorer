@@ -1,11 +1,10 @@
 # 🎧 Spotify Wrapped Explorer
 
 An interactive, **Spotify-Wrapped-style web app** built on Databricks. Point it at a
-listener's Spotify export and it turns ~240k plays into a full-screen, auto-advancing
+listener's Spotify export and it turns a user's Spotify streaming history into a full-screen, auto-advancing
 **story deck** they can explore across any time window — year-to-date, the past 1/2/3
 years, a specific calendar year, all-time, or a custom range.
 
-**▶ Live demo:** https://spotify-wrapped-explorer-7474648145901929.aws.databricksapps.com
 
 > **Stack:** Databricks (Unity Catalog · Delta · Serverless SQL · Databricks Apps) ·
 > Python · FastAPI · PySpark (ingestion) · vanilla JS/CSS (no frontend framework) ·
