@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Databricks CLI / extension local state (includes .databricks.env)
+.databricks/
+
+# Claude Code machine-local config (CLAUDE.md is kept as project docs)
+.claude/settings*.json
+
+# Local-only artifacts kept out of the public repo
+_workspace_export/*.BACKUP*.py
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

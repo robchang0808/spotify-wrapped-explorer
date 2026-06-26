@@ -1,0 +1,42 @@
+# This is a Declarative Automation Bundle definition for Spot_Dash_Project.
+# The Databricks extension requires databricks.yml configuration file.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+
+bundle:
+  name: Spot_Dash_Project
+
+# Keep local-only/heavy dirs out of the workspace sync.
+sync:
+  exclude:
+    - ".venv/**"
+    - "_workspace_export/**"
+    - "_*.ps1"
+    - "_*.json"
+    - "**/_local_test.py"
+    - "**/__pycache__/**"
+
+resources:
+  apps:
+    spotify_wrapped:
+      name: spotify-wrapped-explorer
+      description: "Interactive, Spotify-Wrapped-style explorer over your listening history."
+      source_code_path: ./app
+      resources:
+        - name: sql_warehouse
+          description: "Serverless warehouse the app queries as its service principal."
+          sql_warehouse:
+            id: 45e6e531f84efbd1
+            permission: CAN_USE
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-0aa0d77d-b95b.cloud.databricks.com
+
+  ## Optionally, there could be 'staging' or 'prod' targets here.
+  #
+  # prod:
+  #   workspace:
+  #     host: https://dbc-0aa0d77d-b95b.cloud.databricks.com

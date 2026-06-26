@@ -1,0 +1,334 @@
+/* ============================================================
+   Spotify Wrapped Explorer — story-deck styles
+   Palettes are applied per-slide via .palette-N classes (set in JS).
+   ============================================================ */
+:root {
+  --bg: #0b0b14;
+  --ink: #ffffff;
+  --ink-dim: rgba(255, 255, 255, 0.66);
+  --ink-faint: rgba(255, 255, 255, 0.4);
+  --spotify: #1ed760;
+  --radius: 22px;
+  --deck-max-w: 460px;
+  --deck-max-h: 920px;
+  font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: radial-gradient(120% 120% at 50% 0%, #1a1a2e 0%, var(--bg) 60%);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app { height: 100dvh; width: 100vw; display: grid; place-items: center; }
+
+.screen { width: 100%; height: 100%; }
+.hidden { display: none !important; }
+
+/* ---------------- Intro / picker ---------------- */
+.intro {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+.intro-inner { width: 100%; max-width: 540px; }
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--spotify);
+  margin-bottom: 14px;
+}
+.intro-title { font-size: clamp(30px, 6vw, 46px); font-weight: 900; line-height: 1.04; letter-spacing: -0.02em; }
+.intro-sub { color: var(--ink-dim); margin: 18px 0 30px; font-size: 17px; line-height: 1.5; max-width: 42ch; }
+
+.picker { display: flex; flex-direction: column; gap: 14px; }
+.picker-group { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn {
+  appearance: none; border: none; cursor: pointer;
+  font-family: inherit; font-weight: 800; font-size: 15px;
+  color: #06281a; background: var(--spotify);
+  padding: 13px 18px; border-radius: 999px;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.btn:hover { transform: translateY(-1px) scale(1.02); filter: brightness(1.05); }
+.btn:active { transform: scale(0.98); }
+.btn.ghost { background: rgba(255, 255, 255, 0.1); color: var(--ink); }
+.btn.chip { background: rgba(255, 255, 255, 0.08); color: var(--ink); padding: 10px 16px; font-size: 14px; }
+.btn.chip:hover { background: rgba(255, 255, 255, 0.16); }
+
+.picker-more { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 12px; }
+.picker-more summary {
+  cursor: pointer; color: var(--ink-dim); font-weight: 600; font-size: 14px;
+  list-style: none; user-select: none; padding: 4px 0;
+}
+.picker-more summary::-webkit-details-marker { display: none; }
+.picker-more summary::before { content: "› "; color: var(--spotify); }
+.picker-more[open] summary::before { content: "⌄ "; }
+.picker-more > .picker-group, .custom-range { margin-top: 12px; }
+
+.custom-range { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.custom-range label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--ink-dim); }
+.custom-range input {
+  font-family: inherit; background: rgba(255, 255, 255, 0.1); border: none;
+  color: var(--ink); padding: 10px 12px; border-radius: 12px; color-scheme: dark;
+}
+.picker-msg {
+  margin-top: 18px; padding: 11px 15px; border-radius: 12px; font-size: 14px; font-weight: 700;
+  color: #ffd9d9; background: rgba(255, 90, 90, 0.14); border: 1px solid rgba(255, 90, 90, 0.32);
+}
+
+/* ---------------- Category hub ---------------- */
+.hub { display: grid; place-items: center; padding: 28px 22px; overflow-y: auto; }
+.hub-inner { width: 100%; max-width: 940px; }
+.hub-title { font-size: clamp(28px, 5vw, 44px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; }
+.hub-window {
+  margin: 14px 0 26px; cursor: pointer; border: none; font-family: inherit;
+  background: rgba(255, 255, 255, 0.1); color: var(--ink);
+  padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 700;
+  transition: background 0.15s ease;
+}
+.hub-window:hover { background: rgba(255, 255, 255, 0.18); }
+.hub-window::before { content: "🗓  "; }
+.hub-window::after { content: "  ▸ change"; opacity: 0.6; font-weight: 600; font-size: 12px; }
+
+/* Flex (not grid) so an incomplete last row centers: 3 on top, 2 centered below. */
+.hub-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.hub-box {
+  position: relative; text-align: left; cursor: pointer; border: none;
+  font-family: inherit; color: #fff; min-height: 150px;
+  flex: 0 1 calc((100% - 36px) / 3);   /* 3 per row; the 2-box bottom row stays centered */
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 20px; border-radius: var(--radius);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+.hub-box:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45); filter: brightness(1.06); }
+.hub-box:active { transform: translateY(-1px) scale(0.99); }
+.hub-box .hb-title { font-size: 21px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.1; }
+.hub-box .hb-desc { font-size: 13px; font-weight: 600; opacity: 0.92; margin-top: 6px; }
+.hub-box .hb-count {
+  align-self: flex-start; margin-top: 16px; font-size: 11px; font-weight: 800;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  background: rgba(0, 0, 0, 0.28); padding: 5px 11px; border-radius: 999px;
+}
+.hub-box.empty { opacity: 0.62; }
+.hub-box.empty .hb-count { background: rgba(0, 0, 0, 0.22); }
+.hub-box.locked { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.45); }
+.hub-box.locked:hover { transform: none; box-shadow: none; filter: grayscale(0.45); }
+/* dark-on-light hub accents need dark count chips */
+.hub-box.palette-2 .hb-count, .hub-box.palette-4 .hb-count { background: rgba(0, 0, 0, 0.18); color: #fff; }
+
+@media (max-width: 780px) { .hub-box { flex-basis: calc((100% - 20px) / 2); } }   /* 2 per row */
+@media (max-width: 520px) { .hub-box { flex-basis: 100%; min-height: 110px; } }   /* 1 per row */
+
+/* ---------------- Deck shell ---------------- */
+.deck {
+  position: relative;
+  width: min(100vw, var(--deck-max-w));
+  height: min(100dvh, var(--deck-max-h));
+  border-radius: clamp(0px, 4vw, 28px);
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.progress {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; gap: 4px; padding: 12px 12px 0;
+}
+.progress .seg { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, 0.28); overflow: hidden; }
+.progress .seg > i { display: block; height: 100%; width: 0%; background: #fff; }
+.progress .seg.done > i { width: 100%; }
+.progress .seg.active > i { width: 100%; transition: width linear; }
+
+.topbar {
+  position: absolute; top: 22px; left: 0; right: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; pointer-events: none;
+}
+.window-chip {
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.28); backdrop-filter: blur(6px);
+  padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.icon-btn {
+  pointer-events: auto; cursor: pointer; border: none;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.28); color: #fff; font-size: 17px;
+  transition: background 0.15s ease;
+}
+.icon-btn:hover { background: rgba(0, 0, 0, 0.5); }
+.topbar-right { display: flex; gap: 8px; pointer-events: none; }
+
+/* Navigation is handled by a click/swipe listener on the deck itself (app.js),
+   so interactive content (buttons) stays clickable. The deck shows a grab hint. */
+.deck { cursor: pointer; }
+.deck button { cursor: pointer; }
+
+/* ---------------- Slides ---------------- */
+.slides { position: absolute; inset: 0; z-index: 10; }
+.slide {
+  /* --on is the legible foreground RGB for THIS slide's background.
+     Light palettes override it to black; everything (bars/heatmap/progress)
+     derives contrast from it, so legibility is decoupled from slide order. */
+  --on: 255, 255, 255;
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: safe center;
+  padding: 64px 30px 54px;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.45s ease;
+  overflow-x: hidden; overflow-y: auto;  /* dense slides scroll instead of clipping */
+}
+.slide.current { opacity: 1; visibility: visible; }
+.slide-eyebrow {
+  text-transform: uppercase; letter-spacing: 0.16em; font-size: 14px;
+  font-weight: 800; opacity: 0.85; margin-bottom: 8px;
+}
+.slide-sub { font-size: 16px; opacity: 0.82; margin-bottom: 26px; font-weight: 600; }
+
+/* enter animation for children */
+.slide.current .reveal { animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.slide.current .reveal:nth-child(2) { animation-delay: 0.06s; }
+.slide.current .reveal:nth-child(3) { animation-delay: 0.12s; }
+.slide.current .reveal:nth-child(4) { animation-delay: 0.18s; }
+.slide.current .reveal:nth-child(5) { animation-delay: 0.24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Year in numbers */
+.hero-num { font-size: clamp(60px, 18vw, 116px); font-weight: 900; line-height: 0.92; letter-spacing: -0.03em; }
+.hero-label { font-size: 21px; font-weight: 700; opacity: 0.9; }
+.hero-unit { font-size: 24px; font-weight: 700; opacity: 0.92; margin-top: 6px; }
+/* Stacked totals hero (minutes / hours / days), one figure per line. */
+.hero-stack { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 2px; }
+.hero-stack-row { display: flex; align-items: baseline; gap: 12px; }
+.hero-stack .hero-num { font-size: clamp(40px, 12vw, 64px); line-height: 1; }
+.hero-stack-unit { font-size: clamp(17px, 4.6vw, 23px); font-weight: 800; opacity: 0.85; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 32px; }
+.stat-grid .stat .v { font-size: 32px; font-weight: 900; }
+.stat-grid .stat .l { font-size: 14px; opacity: 0.82; font-weight: 600; }
+/* Playlist Perfection header counts ("19 playlists" / "1,444 unique songs") — bigger. */
+.pl-headers { gap: 16px 28px; }
+.pl-headers .stat .v { font-size: 52px; line-height: 1.02; }
+.pl-headers .stat .l { font-size: 16px; }
+.footnote { margin-top: 24px; font-size: 16px; opacity: 0.82; font-weight: 600; }
+/* Consecutive footnotes (e.g. a stacked legend) sit tight under the first. */
+.footnote + .footnote { margin-top: 4px; }
+/* Stacked equal-size figures in a personality trait cell ("63 energy" / "44 mood"). */
+.stat-grid .stat .dp-line { font-size: 20px; font-weight: 800; line-height: 1.28; }
+.stat-grid .stat .dp-line + .l { margin-top: 5px; }
+
+/* Top list */
+.headline { font-size: clamp(28px, 7vw, 40px); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 22px; }
+.persona-name { font-size: clamp(32px, 8vw, 50px); margin: 2px 0 4px; }
+.top-list { display: flex; flex-direction: column; gap: 14px; }
+.top-row { display: flex; align-items: baseline; gap: 14px; }
+.top-row .rank { font-size: 26px; font-weight: 900; opacity: 0.55; width: 30px; flex: none; }
+.top-row.first .rank { opacity: 1; }
+.top-row .body { flex: 1; min-width: 0; }
+.top-row .t { font-size: 22px; font-weight: 800; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.top-row .t .pl-label { font-weight: 800; opacity: 0.6; }
+.top-row.first .t { font-size: 28px; }
+.top-row .s { font-size: 15px; opacity: 0.8; font-weight: 600; }
+.top-row .f { font-size: 13px; opacity: 0.62; font-weight: 600; margin-top: 3px; }
+.top-row .metric { text-align: right; flex: none; }
+.top-row .metric .mv { font-size: 24px; font-weight: 900; }
+.top-row .metric .mu { font-size: 12px; opacity: 0.7; display: block; }
+.metric-cap { margin-top: 18px; font-size: 13px; opacity: 0.65; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+/* Section header inside a top_list (e.g. mirrored sunniest / bluest lists). */
+.list-section { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; margin: 16px 0 2px; }
+.top-list > .list-section:first-child { margin-top: 0; }
+
+/* How you listen */
+.bars { display: flex; flex-direction: column; gap: 15px; margin-top: 6px; }
+.bar .bar-top { display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.bar .track { height: 11px; border-radius: 999px; background: rgba(var(--on), 0.2); overflow: hidden; }
+.bar .fill { height: 100%; width: 0; border-radius: 999px; background: rgba(var(--on), 0.88); transition: width 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.avg-pill { margin-top: 26px; display: inline-block; background: rgba(0, 0, 0, 0.25); padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 16px; }
+
+/* When you listen / heatmap */
+.peak-line { font-size: 16px; font-weight: 700; opacity: 0.92; margin-bottom: 4px; }
+.peak-line b { font-size: 18px; }
+.section-label { margin: 13px 0 7px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 800; opacity: 0.7; }
+
+/* Average hours per weekday bars */
+.dow-bars { display: flex; flex-direction: column; gap: 7px; }
+.dow-row { display: flex; align-items: center; gap: 10px; }
+.dow-row .dow-name { width: 30px; flex: none; font-size: 12px; font-weight: 700; opacity: 0.75; }
+.dow-track { flex: 1; height: 10px; border-radius: 999px; background: rgba(var(--on), 0.16); overflow: hidden; }
+.dow-fill { height: 100%; width: 0; border-radius: 999px; background: rgba(var(--on), 0.7); transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.dow-row.top .dow-name { opacity: 1; }
+.dow-row.top .dow-fill { background: rgba(var(--on), 0.95); }
+.dow-val { width: 42px; flex: none; text-align: right; font-size: 12px; font-weight: 800; }
+.heatmap { margin-top: 6px; display: grid; grid-template-columns: 28px 1fr; gap: 5px 8px; align-items: center; }
+.heat-rowlabel { font-size: 11px; font-weight: 700; opacity: 0.7; }
+.heat-cells { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; }
+.heat-cell { aspect-ratio: 1; border-radius: 2px; background: rgba(var(--on), 0.06); }
+.heat-axis { grid-column: 2; display: flex; justify-content: space-between; font-size: 9px; opacity: 0.55; font-weight: 700; margin-top: 2px; }
+
+/* Radar / sound-profile chart (Insights Deep Dive) */
+.radar-wrap { margin-top: 14px; display: flex; justify-content: center; }
+.radar-svg { width: 100%; max-width: 392px; height: auto; }
+
+/* Trend line chart (Music in Motion) */
+.trend-chart { display: flex; gap: 8px; margin-top: 24px; align-items: flex-start; }
+.trend-yaxis { position: relative; width: 42px; flex: none; height: 150px; }
+.trend-ytick { position: absolute; right: 4px; transform: translateY(-50%); font-size: 11px; font-weight: 700; opacity: 0.62; white-space: nowrap; }
+.trend-plot { flex: 1; min-width: 0; }
+.trend-wrap { width: 100%; }
+.trend-svg { display: block; width: 100%; height: 150px; overflow: visible; }
+.trend-axis { display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; font-size: 13px; font-weight: 700; opacity: 0.82; }
+.trend-axis span { flex: 1; text-align: center; }
+.trend-axis span:first-child { text-align: left; }
+.trend-axis span:last-child { text-align: right; }
+
+/* Outro */
+.outro-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.outro-grid .o-row { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid rgba(255, 255, 255, 0.16); padding-bottom: 10px; }
+.outro-grid .o-row .ol { font-size: 15px; opacity: 0.82; font-weight: 700; }
+.outro-grid .o-row .ov { font-size: 21px; font-weight: 900; text-align: right; }
+.outro-cta { margin-top: 30px; }
+
+/* ---------------- Overlay ---------------- */
+.overlay { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(6, 6, 12, 0.82); backdrop-filter: blur(4px); }
+.overlay-card { text-align: center; padding: 30px; max-width: 360px; }
+.spinner { width: 46px; height: 46px; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.18); border-top-color: var(--spotify); margin: 0 auto 18px; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.overlay-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.overlay-card p { color: var(--ink-dim); font-size: 14px; margin-bottom: 18px; }
+
+/* ---------------- Palettes (assigned per slide in JS) ---------------- */
+.palette-0 { background: linear-gradient(160deg, #ff6b6b 0%, #c2255c 100%); }
+.palette-1 { background: linear-gradient(160deg, #4dabf7 0%, #1864ab 100%); }
+.palette-2 { background: linear-gradient(160deg, #1ed760 0%, #0a7d3b 100%); color: #06281a; }
+.palette-3 { background: linear-gradient(160deg, #845ef7 0%, #5f3dc4 100%); }
+.palette-4 { background: linear-gradient(160deg, #ffd43b 0%, #f08c00 100%); color: #3d2a00; }
+.palette-5 { background: linear-gradient(160deg, #ff922b 0%, #d6336c 100%); }
+.palette-6 { background: linear-gradient(160deg, #22b8cf 0%, #1098ad 100%); }
+.palette-7 { background: linear-gradient(160deg, #f783ac 0%, #862e9c 100%); }
+
+/* Light-background palettes: flip the legible foreground to black. Bars, heat
+   cells, and (via .on-light below) the progress bar all read from --on, so any
+   future slide that lands here stays legible automatically. */
+.palette-2, .palette-4 { --on: 0, 0, 0; }
+/* The topbar chip/buttons sit on the gradient and still want white text. */
+.palette-2 .window-chip, .palette-4 .window-chip,
+.palette-2 .icon-btn, .palette-4 .icon-btn { color: #fff; }
+/* Progress bar lives on the deck shell (outside .slide); app.js toggles
+   .on-light on it for light-palette slides. */
+.progress.on-light .seg { background: rgba(0, 0, 0, 0.22); }
+.progress.on-light .seg > i { background: rgba(0, 0, 0, 0.85); }
+
+@media (max-width: 480px) {
+  .deck { border-radius: 0; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide .reveal, .bar .fill { transition: none !important; animation: none !important; }
+}

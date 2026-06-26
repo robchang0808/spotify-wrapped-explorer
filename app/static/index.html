@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b14" />
+  <title>Your Wrapped</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;0,900;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <main id="app">
+    <!-- INTRO / WINDOW PICKER -->
+    <section id="intro" class="screen intro">
+      <div class="intro-inner">
+        <p class="eyebrow">Spotify, magnified.</p>
+        <h1 class="intro-title">Your listening,<br />any window of time.</h1>
+        <p class="intro-sub">Pick a time range to explore.<br />We’ll build a story
+          out of your streams.</p>
+
+        <div class="picker">
+          <div class="picker-group" id="picker-presets" aria-label="Preset windows"></div>
+
+          <details class="picker-more">
+            <summary>Pick a specific year</summary>
+            <div class="picker-group" id="picker-years" aria-label="Calendar years"></div>
+          </details>
+
+          <details class="picker-more">
+            <summary>Custom date range</summary>
+            <div class="custom-range">
+              <label>From <input type="date" id="custom-start" /></label>
+              <label>To <input type="date" id="custom-end" /></label>
+              <button class="btn ghost" id="custom-go">Use range</button>
+            </div>
+          </details>
+        </div>
+
+        <p class="picker-msg hidden" id="picker-msg" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- CATEGORY HUB -->
+    <section id="hub" class="screen hub hidden">
+      <div class="hub-inner">
+        <p class="eyebrow">Your Personalized Musical Insights</p>
+        <h1 class="hub-title">Choose what to explore</h1>
+        <button class="hub-window" id="hub-window" title="Change time period"></button>
+        <div class="hub-grid" id="hub-grid" aria-label="Insight categories"></div>
+      </div>
+    </section>
+
+    <!-- STORY DECK -->
+    <section id="deck" class="screen deck hidden">
+      <div class="progress" id="progress" aria-hidden="true"></div>
+      <div class="topbar">
+        <button class="icon-btn" id="deck-back" title="Back to categories">←</button>
+        <span class="window-chip" id="window-chip"></span>
+        <span class="topbar-right">
+          <button class="icon-btn" id="deck-pause" title="Pause / play (space)">⏸</button>
+          <button class="icon-btn" id="restart" title="Change time period">↺</button>
+        </span>
+      </div>
+      <div class="slides" id="slides"></div>
+    </section>
+
+    <!-- OVERLAY (loading / error) -->
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card" id="overlay-card"></div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Databricks Apps runtime config.
+# The platform substitutes DATABRICKS_APP_PORT at runtime; main.py reads it and
+# binds uvicorn to it (falling back to 8000 locally).
+command: ["python", "main.py"]
+
+env:
+  # Injected from the attached SQL warehouse resource (see databricks.yml).
+  # The resource's value is the warehouse id; our code builds the http_path from it.
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql_warehouse
+  # Per-listener locale (one dataset = one listener). Set these to the person whose
+  # Spotify export is loaded so time-of-day and seasonal insights are correct.
+  # WRAPPED_LOCAL_TZ: any IANA zone (e.g. Europe/Madrid, Asia/Tokyo). Default US Pacific.
+  - name: WRAPPED_LOCAL_TZ
+    value: "America/Los_Angeles"
+  # WRAPPED_HEMISPHERE: "north" or "south" (flips the seasonal_soundtrack labels).
+  - name: WRAPPED_HEMISPHERE
+    value: "north"
